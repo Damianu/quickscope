@@ -1,0 +1,26 @@
+pkgbase = quickscope
+	pkgdesc = Launch gamescope sessions on an isolated TTY with custom configurations and SteamOS integration
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/Damianu/quickscope
+	arch = any
+	license = GPL-3.0
+	depends = bash
+	depends = gamescope
+	depends = util-linux
+	source = quickscope
+	source = config
+	source = jupiter-biosupdate
+	source = steamos-select-branch
+	source = steamos-session-select
+	source = steamos-update
+	source = steamos-set-timezone
+	sha256sums = 6d4eef1103fe742e9843306bdf3e0a2ad081a19c82a57139dbba51512ed8a956
+	sha256sums = 43a489aa4df5dfc75b1b5b39b74a3bd6b748bf11cbe2e8be1fc57e84fdfdfddd
+	sha256sums = a2442955bb70d56c49e669a41074881db5655863f90bb643ed49c9d78627560c
+	sha256sums = 10c89c6c096eeae7081999a855357afec35248e3653a7349fcb7e3b4cc4fdfa0
+	sha256sums = 48027c60ac5bc7cb6b3a34d16d86d955adfcd86b67d56b48808aba71bff4edbc
+	sha256sums = 4a8b6961ea0b7d20be739624e279ce946804b8e6a6ec7ce1a21f9f34715fbce9
+	sha256sums = 49eae793f75e76ccfdb75a3d6cd990ed2dc8833dcbca8b69005eeba896c2666b
+
+pkgname = quickscope

@@ -1,0 +1,14 @@
+# Makepkg build directories
+/src/
+/pkg/
+
+# Compiled Arch Linux packages (the .zst files)
+*.pkg.tar.zst
+*.pkg.tar.xz
+
+# Makepkg source packages (if you ever run makepkg -S)
+*.src.tar.gz
+
+# Log files created by makepkg
+*.log
+*.log.*

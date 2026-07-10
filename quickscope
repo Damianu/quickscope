@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+
+USER_TO_RUN="${SUDO_USER:-$USER}"
+USER_HOME=$(eval echo "~$USER_TO_RUN")
+USER_CONFIG_DIR="$USER_HOME/.config/quickscope"
+USER_CONFIG_PATH="$USER_CONFIG_DIR/config"
+SYSTEM_SHARE_CONFIG="/usr/share/quickscope/config"
+
+# Copy default config if it doesn't exist yet
+if [ ! -f "$USER_CONFIG_PATH" ]; then
+  echo "Local configuration not found. Copying default config to $USER_CONFIG_PATH..."
+  mkdir -p "$USER_CONFIG_DIR"
+  if [ -f "$SYSTEM_SHARE_CONFIG" ]; then
+    cp "$SYSTEM_SHARE_CONFIG" "$USER_CONFIG_PATH"
+    chown -R "$USER_TO_RUN":"$(id -gn "$USER_TO_RUN")" "$USER_CONFIG_DIR"
+  else
+    echo "Error: Shared default configuration missing at $SYSTEM_SHARE_CONFIG"
+    exit 1
+  fi
+fi
+
+source "$USER_CONFIG_PATH"
+TARGET_TTY=${TARGET_TTY:-12}
+RETURN_TTY=${RETURN_TTY:-1}
+
+# Kill target TTY and existing steam instances
+pkill -KILL -t "tty${TARGET_TTY}" 2>/dev/null || true
+kill -9 $(pidof steam) 2>/dev/null || true
+
+if type pre_bench &>/dev/null; then
+  pre_bench
+fi
+
+echo "Launching gamescope + steam on TTY ${TARGET_TTY}... (Will return to TTY ${RETURN_TTY})"
+
+sudo openvt -w -s -f -c "$TARGET_TTY" -- \
+  runuser -l "$USER_TO_RUN" -c "
+    source \$HOME/.config/quickscope/config
+    gamescope \"\${GAMESCOPE_ARGS[@]}\" -- steam \"\${STEAM_ARGS[@]}\"
+  "
+
+# Post-bench hook
+if type post_bench &>/dev/null; then
+  post_bench
+fi
+
+# Explicitly return to your defined TTY
+sudo chvt "$RETURN_TTY"

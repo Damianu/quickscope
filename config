@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# --- Gamescope Arguments ---
+GAMESCOPE_ARGS=(
+  --mangoapp
+  -W 1920
+  -H 1080
+  -w 1920
+  -h 1080
+  -r 60
+  -e
+)
+
+# --- Steam Arguments ---
+STEAM_ARGS=(
+  -steamos3
+  -pipewire-dmabuf
+  -gamepadui
+)
+
+export STEAM_MULTIPLE_XWAYLANDS=1
+export ENABLE_GAMESCOPE_WSI=1
+export GAMESCOPE_MODE_SAVE_FILE="$HOME/.config/gamescope/modes.cfg"
+
+# --- TTY Configuration ---
+TARGET_TTY=12
+RETURN_TTY=1
+
+# --- Hooks ---
+pre_bench() {
+  echo "Executing pre-script hooks..."
+}
+
+post_bench() {
+  echo "Executing post-script hooks..."
+}
