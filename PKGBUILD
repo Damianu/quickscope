@@ -13,8 +13,8 @@ source=("quickscope"
         "steamos-session-select"
         "steamos-update"
         "steamos-set-timezone")
-sha256sums=('6d4eef1103fe742e9843306bdf3e0a2ad081a19c82a57139dbba51512ed8a956'
-            '43a489aa4df5dfc75b1b5b39b74a3bd6b748bf11cbe2e8be1fc57e84fdfdfddd'
+sha256sums=('e63572d44302e5b1388efa8edf938e061495015edcd4e11c362bdb28a0d47929'
+            'dc31051617c9cea05b7e56427bfd19d3031dccaaa3de70666506fb5b8bad8ffd'
             'a2442955bb70d56c49e669a41074881db5655863f90bb643ed49c9d78627560c'
             '10c89c6c096eeae7081999a855357afec35248e3653a7349fcb7e3b4cc4fdfa0'
             '48027c60ac5bc7cb6b3a34d16d86d955adfcd86b67d56b48808aba71bff4edbc'

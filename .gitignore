@@ -12,3 +12,4 @@
 # Log files created by makepkg
 *.log
 *.log.*
+*.sqlite

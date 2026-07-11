@@ -26,10 +26,10 @@ TARGET_TTY=12
 RETURN_TTY=1
 
 # --- Hooks ---
-pre_bench() {
+pre_hook() {
   echo "Executing pre-script hooks..."
 }
 
-post_bench() {
+post_hook() {
   echo "Executing post-script hooks..."
 }
